@@ -1,0 +1,48 @@
+{
+  "name": "prop-hedge-finance-bank",
+  "version": "1.0.0",
+  "description": "Prop Trading Challenge Platform with Banking & Card Payment System",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm start",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm start",
+    "docker:build": "docker build -t prop-hedge-finance:latest .",
+    "docker:run": "docker run -p 5000:5000 --env-file server/.env prop-hedge-finance:latest",
+    "docker:compose": "docker-compose up -d",
+    "docker:compose:down": "docker-compose down",
+    "docker:compose:logs": "docker-compose logs -f",
+    "k8s:deploy": "kubectl apply -f k8s/",
+    "k8s:delete": "kubectl delete -f k8s/",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "prop-trading",
+    "finance",
+    "banking",
+    "payments",
+    "cards",
+    "remittances"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

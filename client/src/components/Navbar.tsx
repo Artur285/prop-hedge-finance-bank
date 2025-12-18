@@ -44,6 +44,24 @@ const Navbar: React.FC = () => {
               >
                 Leaderboard
               </Link>
+              <Link
+                to="/remittances"
+                className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+              >
+                Remittances
+              </Link>
+              <Link
+                to="/consulting"
+                className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+              >
+                Consulting
+              </Link>
+              <Link
+                to="/cards"
+                className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+              >
+                Cards
+              </Link>
             </div>
           </div>
           <div className="flex items-center">

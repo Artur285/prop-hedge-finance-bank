@@ -1,0 +1,102 @@
+service: prop-hedge-finance
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  memorySize: 1024
+  timeout: 30
+  environment:
+    NODE_ENV: ${self:provider.stage}
+    DATABASE_URL: ${env:DATABASE_URL}
+    JWT_SECRET: ${env:JWT_SECRET}
+    CORS_ORIGIN: ${env:CORS_ORIGIN, '*'}
+  vpc:
+    securityGroupIds:
+      - ${env:VPC_SECURITY_GROUP_ID}
+    subnetIds:
+      - ${env:VPC_SUBNET_ID_1}
+      - ${env:VPC_SUBNET_ID_2}
+
+functions:
+  api:
+    handler: server/dist/index.handler
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+      - http:
+          path: /
+          method: ANY
+          cors: true
+
+plugins:
+  - serverless-offline
+  - serverless-plugin-typescript
+
+custom:
+  serverless-offline:
+    httpPort: 5000
+  typescript:
+    tsConfigFileLocation: './server/tsconfig.json'
+
+resources:
+  Resources:
+    # RDS PostgreSQL Database
+    PropHedgeDatabase:
+      Type: AWS::RDS::DBInstance
+      Properties:
+        DBInstanceIdentifier: prop-hedge-db-${self:provider.stage}
+        DBInstanceClass: db.t3.micro
+        Engine: postgres
+        EngineVersion: '15.4'
+        MasterUsername: ${env:DB_USERNAME, 'admin'}
+        MasterUserPassword: ${env:DB_PASSWORD}
+        AllocatedStorage: 20
+        StorageType: gp2
+        DBName: prop_hedge_finance
+        VPCSecurityGroups:
+          - ${env:VPC_SECURITY_GROUP_ID}
+        DBSubnetGroupName: ${self:custom.dbSubnetGroup}
+        BackupRetentionPeriod: 7
+        PubliclyAccessible: false
+        MultiAZ: false
+        DeletionProtection: false
+
+    # DB Subnet Group
+    DBSubnetGroup:
+      Type: AWS::RDS::DBSubnetGroup
+      Properties:
+        DBSubnetGroupName: prop-hedge-db-subnet-${self:provider.stage}
+        DBSubnetGroupDescription: Subnet group for Prop Hedge database
+        SubnetIds:
+          - ${env:VPC_SUBNET_ID_1}
+          - ${env:VPC_SUBNET_ID_2}
+
+  Outputs:
+    ApiGatewayRestApiId:
+      Value:
+        Ref: ApiGatewayRestApi
+      Export:
+        Name: ${self:provider.stage}-ApiGatewayRestApiId
+
+    ApiGatewayRestApiRootResourceId:
+      Value:
+        Fn::GetAtt:
+          - ApiGatewayRestApi
+          - RootResourceId
+      Export:
+        Name: ${self:provider.stage}-ApiGatewayRestApiRootResourceId
+
+    DatabaseEndpoint:
+      Value:
+        Fn::GetAtt:
+          - PropHedgeDatabase
+          - Endpoint.Address
+      Export:
+        Name: ${self:provider.stage}-DatabaseEndpoint
+

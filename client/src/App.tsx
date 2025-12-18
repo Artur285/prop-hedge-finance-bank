@@ -8,6 +8,9 @@ import Challenges from './pages/Challenges';
 import ChallengeDetail from './pages/ChallengeDetail';
 import Trading from './pages/Trading';
 import Leaderboard from './pages/Leaderboard';
+import Remittances from './pages/Remittances';
+import Consulting from './pages/Consulting';
+import Cards from './pages/Cards';
 import Navbar from './components/Navbar';
 
 const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -66,6 +69,30 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <Leaderboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/remittances"
+        element={
+          <PrivateRoute>
+            <Remittances />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/consulting"
+        element={
+          <PrivateRoute>
+            <Consulting />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cards"
+        element={
+          <PrivateRoute>
+            <Cards />
           </PrivateRoute>
         }
       />

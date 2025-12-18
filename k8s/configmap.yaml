@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prop-hedge-config
+data:
+  cors-origin: "https://your-frontend-domain.com"
+  node-env: "production"
+  port: "5000"
+
